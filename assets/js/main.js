@@ -434,3 +434,21 @@
   document.body.appendChild(panel);
   document.body.appendChild(toast);
 })();
+
+/* ---------- 데스크탑: 전화(tel:) 신청 버튼을 신청 폼으로 연결 ----------
+   휴대폰에서는 그대로 전화가 걸리고, PC·태블릿에서는 "앱 선택" 창이 뜨지 않도록
+   신청 버튼만 contact.html(신청 폼)로 보냅니다. 전화번호 글자 링크는 그대로 둡니다. */
+(function () {
+  'use strict';
+  var ua = navigator.userAgent || '';
+  var isPhone = /iPhone|iPod|Windows Phone|Android.*Mobile/i.test(ua);
+  if (isPhone) return;
+  var links = document.querySelectorAll('a[href^="tel:"]');
+  Array.prototype.forEach.call(links, function (a) {
+    var text = (a.textContent || '').replace(/\s+/g, '');
+    if (/^[0-9+\-]+$/.test(text)) return; // 전화번호만 적힌 링크는 유지
+    a.setAttribute('href', 'contact.html');
+    a.removeAttribute('target');
+    a.removeAttribute('rel');
+  });
+})();
